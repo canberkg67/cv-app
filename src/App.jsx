@@ -1,7 +1,6 @@
 import './components/styles/app.css'
 import './components/styles/layout.css'
 import Header from './components/layout/Header'
-import CtaArrow from './components/svg/CtaArrow'
 import Form from './components/layout/Form'
 import Footer from './components/layout/Footer'
 import Preview from './components/layout/Preview'
@@ -53,8 +52,6 @@ export default function App() {
   return (
     <>
       <Header />
-
-      <CtaArrow />
 
       <main className="cv-layout">
         <Form
