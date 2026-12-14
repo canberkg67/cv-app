@@ -6,15 +6,15 @@
 }
 
 :root {
-    --app-bg: #f1f5f9;
-    --surface: #ffffff;
-    --surface-muted: #f8fafc;
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --border-color: #e2e8f0;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --card-shadow: 0 4px 14px rgb(15 23 42 / 6%), 0 1px 3px rgb(15 23 42 / 5%);
+    --app-bg: #f5f3ed;
+    --surface: #fffefa;
+    --surface-muted: #f7f5ef;
+    --text-primary: #252d29;
+    --text-secondary: #70786f;
+    --border-color: #e6e2d9;
+    --accent: #426653;
+    --accent-hover: #345341;
+    --card-shadow: 0 2px 8px rgb(34 45 39 / 4%);
 }
 
 body {
