@@ -7,15 +7,15 @@ export default function Header() {
             <div className="header-brand">
                 <img src="/notebook.svg" alt="Logo" />
                 <div className="header-content">
-                    <h1>Build Your CV with CraftV</h1>
-                    <p>Create a professional CV by filling out the form below and get your CV in PDF format.</p>
+                    <h1>CraftV - Build Your CV</h1>
+                    <p>Fill out the form below, choose a template and download your CV as a PDF.</p>
                     <p className="privacy-note">
-                        <PrivIcon /> Privacy: Your data stays in your browser; it isn't sent to a remote database-server.
+                        <PrivIcon /> Privacy: Your data stays in your browser. It is not sent to a server.
                     </p>
                 </div>
             </div>
             <button type="button" onClick={() => window.print()}>
-                Download CV as PDF
+                Print / Save as PDF
             </button>
             <p className="mobile-preview-link">
                 You can see the CV preview {" "}
