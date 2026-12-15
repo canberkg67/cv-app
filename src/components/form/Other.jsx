@@ -1,16 +1,16 @@
 export default function Other({ other, onOtherChange }) {
     return (
         <section className="form-other">
-            <h2>Other</h2>
+            <h2>Additional Information</h2>
             <div>
                 <label htmlFor="other">
-                    Additional Information
+                    Other Details
                 </label>
                 <textarea
                     id="other"
                     name="other"
                     rows="4"
-                    placeholder="You can include your hobbies, awards, volunteer projects and other relevant information here."
+                    placeholder="e.g. volunteer work, awards, interests"
                     value={other}
                     onChange={onOtherChange}
                 />

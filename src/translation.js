@@ -156,7 +156,7 @@ export const translations = {
             profilePhoto: "Profil Fotoğrafı",
             education: "Eğitim",
             school: "Okul",
-            degree: "Derece",
+            degree: "Öğrenim Derecesi",
             fieldOfStudy: "Bölüm",
             startDate: "Başlangıç Tarihi",
             endDate: "Bitiş Tarihi",
@@ -240,7 +240,7 @@ export const translations = {
             present: "Devam ediyor",
             exampleUniversity: "Örnek Üniversite",
             exampleDegree: "Mimarlık Yüksek Lisansı",
-            juniorArchitect: "Genç Mimar",
+            juniorArchitect: "Yardımcı Mimar",
             exampleArchitectureStudio: "Örnek Mimarlık Stüdyosu",
             exampleExperienceDescription: "Mimari konseptler geliştirdi, teknik çizimler hazırladı ve konut projelerinde kıdemli mimarlarla birlikte çalıştı.",
             defaultSkills: [
@@ -256,7 +256,7 @@ export const translations = {
             exampleProjectDescription: "Doğal ışık, enerji verimliliği ve kamusal erişilebilirliğe odaklanan bir toplum merkezi için konsept tasarım geliştirdi.",
             buildingInformationModeling: "Yapı Bilgi Modellemesi",
             exampleDesignAcademy: "Örnek Tasarım Akademisi",
-            overallBandScore: "Genel bant puanı",
+            overallBandScore: "Genel bant skoru",
             englishNative: "Türkçe — Ana dil",
             spanishIntermediate: "İngilizce — B1 Orta",
             defaultOther: [
@@ -267,7 +267,7 @@ export const translations = {
             ]
         },
         footer: {
-            copyright: "© 2026 CV App. Tüm hakları saklıdır.",
+            copyright: "© 2026 CraftV. Tüm hakları saklıdır.",
             privacy: "Verileriniz tarayıcınızda yerel olarak işlenir ve bir veritabanı sunucusuna yüklenmez."
         }
     }

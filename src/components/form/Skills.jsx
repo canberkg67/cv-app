@@ -11,7 +11,7 @@ export default function Skills({ skills, onSkillsChange }) {
                     rows="4"
                     value={skills}
                     onChange={onSkillsChange}
-                    placeholder="Write your skills as a list by entering one per line."
+                    placeholder="Enter one skill per line."
                 />
             </div>
         </section>
