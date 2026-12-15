@@ -1,31 +1,35 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function Exams({
     exams,
     onExamsChange,
     onAddExam,
     onRemoveExam
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="cv-exams">
-            <h2>Exams</h2>
+            <h2>{form.exams}</h2>
             {exams.map((entry, index) => (
                 <div className="form-entry-group" key={entry.id}>
                     <div className="exam-entry">
-                    <h3>Exam {exams.length - index}</h3>
+                    <h3>{form.examEntry.replace("{number}", String(exams.length - index))}</h3>
                     <fieldset disabled={index !== 0}>
                     <div className="form-field">
-                        <label htmlFor={`examName-${entry.id}`}>Exam Name</label>
+                        <label htmlFor={`examName-${entry.id}`}>{form.examName}</label>
                         <input
                             type="text"
                             id={`examName-${entry.id}`}
                             name="examName"
-                            placeholder="e.g. IELTS, TOEFL"
+                            placeholder={form.examNamePlaceholder}
                             value={entry.examName}
                             onChange={(event) => onExamsChange(entry.id, event)}
                         />
                     </div>
 
                     <div className="form-field">
-                        <label htmlFor={`examScore-${entry.id}`}>Score</label>
+                        <label htmlFor={`examScore-${entry.id}`}>{form.score}</label>
                         <input
                             type="text"
                             id={`examScore-${entry.id}`}
@@ -36,7 +40,7 @@ export default function Exams({
                     </div>
 
                     <div className="form-field">
-                        <label htmlFor={`examDate-${entry.id}`}>Date</label>
+                        <label htmlFor={`examDate-${entry.id}`}>{form.date}</label>
                         <input
                             type="month"
                             id={`examDate-${entry.id}`}
@@ -47,12 +51,12 @@ export default function Exams({
                     </div>
 
                     <div className="form-field">
-                        <label htmlFor={`examDetails-${entry.id}`}>Additional Details</label>
+                        <label htmlFor={`examDetails-${entry.id}`}>{form.additionalDetails}</label>
                         <textarea
                             id={`examDetails-${entry.id}`}
                             name="examDetails"
                             rows="3"
-                            placeholder="You can add any additional details about the exam here."
+                            placeholder={form.examDetailsPlaceholder}
                             value={entry.examDetails}
                             onChange={(event) => onExamsChange(entry.id, event)}
                         />
@@ -60,22 +64,23 @@ export default function Exams({
                     </fieldset>
                     {index === 0 && (
                         <button type="button" onClick={onAddExam}>
-                            Add Exam
+                            {form.addExam}
                         </button>
                     )}
                     </div>
                     <button
                         type="button"
+                        className="remove-button"
                         onClick={() => onRemoveExam(entry.id)}
-                        aria-label={`Remove exam ${exams.length - index}`}
+                        aria-label={form.removeExam.replace("{number}", String(exams.length - index))}
                     >
-                        Remove Exam {exams.length - index}
+                        {form.removeExam.replace("{number}", String(exams.length - index))}
                     </button>
                 </div>
             ))}
             {exams.length === 0 && (
                 <button type="button" onClick={onAddExam}>
-                    Add Exam
+                    {form.addExam}
                 </button>
             )}
         </section>

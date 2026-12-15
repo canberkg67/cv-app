@@ -54,9 +54,54 @@
     height: 3rem;
 }
 
-/* Download Button */
+.header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.65rem;
+}
 
-.app-header button {
+.app-language-switch {
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.55rem;
+    background-color: var(--surface-muted);
+}
+
+.app-language-switch button {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.42rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.35rem;
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.app-language-switch button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.app-language-switch button:hover:not([aria-pressed="true"]) {
+    background-color: var(--surface);
+}
+
+.app-language-switch button:focus-visible,
+.header-actions .download-button:focus-visible {
+    outline: 3px solid rgb(66 102 83 / 30%);
+    outline-offset: 2px;
+}
+
+.header-actions .download-button {
     flex: 0 0 auto;
     margin: 0;
     padding: 0.65rem 0.95rem;
@@ -70,14 +115,9 @@
     transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.app-header button:hover {
+.header-actions .download-button:hover {
     border-color: var(--accent-hover);
     background-color: var(--accent-hover);
-}
-
-.app-header button:focus-visible {
-    outline: 3px solid rgb(66 102 83 / 30%);
-    outline-offset: 2px;
 }
 
 .mobile-preview-link {
@@ -118,9 +158,13 @@
         line-height: 1.4;
     }
 
-    .app-header button {
+    .header-actions {
         align-self: flex-start;
-        margin: 0;
+        flex-wrap: wrap;
+    }
+
+    .header-actions .download-button {
+        align-self: flex-start;
     }
 
     .mobile-preview-link {

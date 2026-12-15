@@ -1,19 +1,23 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function Experience({
     experience,
     onExperienceChange,
     onAddExperience,
     onRemoveExperience
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="experience">
-            <h2>Experience</h2>
+            <h2>{form.experience}</h2>
             {experience.map((entry, index) => (
                 <div className="form-entry-group" key={entry.id}>
                     <div className="experience-entry">
-                    <h3>Experience {experience.length - index}</h3>
+                    <h3>{form.experienceEntry.replace("{number}", String(experience.length - index))}</h3>
                     <fieldset disabled={index !== 0}>
                     <div>
-                        <label htmlFor={`company-${entry.id}`}>Company</label>
+                        <label htmlFor={`company-${entry.id}`}>{form.company}</label>
                         <input
                             type="text"
                             id={`company-${entry.id}`}
@@ -24,7 +28,7 @@ export default function Experience({
                     </div>
 
                     <div>
-                        <label htmlFor={`position-${entry.id}`}>Position</label>
+                        <label htmlFor={`position-${entry.id}`}>{form.position}</label>
                         <input
                             type="text"
                             id={`position-${entry.id}`}
@@ -35,7 +39,7 @@ export default function Experience({
                     </div>
 
                     <div>
-                        <label htmlFor={`jobLocation-${entry.id}`}>Location</label>
+                        <label htmlFor={`jobLocation-${entry.id}`}>{form.location}</label>
                         <input
                             type="text"
                             id={`jobLocation-${entry.id}`}
@@ -46,7 +50,7 @@ export default function Experience({
                     </div>
 
                     <div>
-                        <label htmlFor={`jobStartDate-${entry.id}`}>Start Date</label>
+                        <label htmlFor={`jobStartDate-${entry.id}`}>{form.startDate}</label>
                         <input
                             type="month"
                             id={`jobStartDate-${entry.id}`}
@@ -57,7 +61,7 @@ export default function Experience({
                     </div>
 
                     <div>
-                        <label htmlFor={`jobEndDate-${entry.id}`}>End Date</label>
+                        <label htmlFor={`jobEndDate-${entry.id}`}>{form.endDate}</label>
                         <input
                             type="month"
                             id={`jobEndDate-${entry.id}`}
@@ -68,7 +72,7 @@ export default function Experience({
                     </div>
 
                     <div>
-                        <label htmlFor={`jobDescription-${entry.id}`}>Description</label>
+                        <label htmlFor={`jobDescription-${entry.id}`}>{form.description}</label>
                         <textarea
                             id={`jobDescription-${entry.id}`}
                             name="jobDescription"
@@ -80,22 +84,23 @@ export default function Experience({
                     </fieldset>
                     {index === 0 && (
                         <button type="button" onClick={onAddExperience}>
-                            Add Experience
+                            {form.addExperience}
                         </button>
                     )}
                     </div>
                     <button
                         type="button"
+                        className="remove-button"
                         onClick={() => onRemoveExperience(entry.id)}
-                        aria-label={`Remove experience ${experience.length - index}`}
+                        aria-label={form.removeExperience.replace("{number}", String(experience.length - index))}
                     >
-                        Remove Experience {experience.length - index}
+                        {form.removeExperience.replace("{number}", String(experience.length - index))}
                     </button>
                 </div>
             ))}
             {experience.length === 0 && (
                 <button type="button" onClick={onAddExperience}>
-                    Add Experience
+                    {form.addExperience}
                 </button>
             )}
         </section>

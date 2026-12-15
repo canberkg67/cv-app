@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { translations } from "../../translation";
+import { useLanguage } from "../../context/LanguageContext";
 import "../styles/preview.css";
 
 function hasValue(value) {
@@ -23,9 +23,9 @@ export default function Preview({
     language,
     other
 }) {
-    const [previewLanguage, setPreviewLanguage] = useState("en");
+    const { language: uiLanguage, t } = useLanguage();
     const [template, setTemplate] = useState("classic");
-    const previewTranslations = translations[previewLanguage].preview;
+    const previewTranslations = t.preview;
     const skillList = skills.split("\n").map(skill => skill.trim()).filter(Boolean);
     const otherList = other.split("\n").map(item => item.trim()).filter(Boolean);
     const contactFields = ["email", "phone", "location", "linkedin", "website"];
@@ -227,23 +227,7 @@ export default function Preview({
 
     return (
         <section className="cv-preview" id="cv-preview">
-            <h2>Live Preview</h2>
-            <div className="preview-language-switch" role="group" aria-label="CV language">
-                <button
-                    type="button"
-                    aria-pressed={previewLanguage === "en"}
-                    onClick={() => setPreviewLanguage("en")}
-                >
-                    English
-                </button>
-                <button
-                    type="button"
-                    aria-pressed={previewLanguage === "tr"}
-                    onClick={() => setPreviewLanguage("tr")}
-                >
-                    Türkçe
-                </button>
-            </div>
+            <h2>{previewTranslations.title}</h2>
             <div className="preview-template">
                 <label htmlFor="preview-template">{previewTranslations.templateLabel}</label>
                 <select
@@ -256,7 +240,7 @@ export default function Preview({
                     <option value="professional">{previewTranslations.professionalTemplate}</option>
                 </select>
             </div>
-            <div className={`cv-page cv-page--${template}`} lang={previewLanguage}>
+            <div className={`cv-page cv-page--${template}`} lang={uiLanguage}>
                 {!isProfessional && hasPersonalInfo && identityHeader}
 
                 {isProfessional ? (

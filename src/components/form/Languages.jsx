@@ -1,19 +1,23 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function Languages({
     language,
     onLanguageChange,
     onAddLanguage,
     onRemoveLanguage
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="form-languages">
-            <h2>Languages</h2>
+            <h2>{form.languages}</h2>
             {language.map((entry, index) => (
                 <div className="form-entry-group" key={entry.id}>
                     <div className="language-entry">
-                    <h3>Language {language.length - index}</h3>
+                    <h3>{form.languageEntry.replace("{number}", String(language.length - index))}</h3>
                     <fieldset disabled={index !== 0}>
                     <div>
-                        <label htmlFor={`language-${entry.id}`}>Language</label>
+                        <label htmlFor={`language-${entry.id}`}>{form.language}</label>
                         <input
                             type="text"
                             id={`language-${entry.id}`}
@@ -25,7 +29,7 @@ export default function Languages({
 
                     <div>
                         <label htmlFor={`languageLevel-${entry.id}`}>
-                            Proficiency Level
+                            {form.proficiencyLevel}
                         </label>
                         <select
                             id={`languageLevel-${entry.id}`}
@@ -34,36 +38,37 @@ export default function Languages({
                             onChange={(event) => onLanguageChange(entry.id, event)}
                         >
                             <option value="" disabled>
-                                Select a level
+                                {form.selectLevel}
                             </option>
-                            <option value="Native">Native</option>
-                            <option value="A1">A1 - Beginner</option>
-                            <option value="A2">A2 - Elementary</option>
-                            <option value="B1">B1 - Intermediate</option>
-                            <option value="B2">B2 - Upper Intermediate</option>
-                            <option value="C1">C1 - Advanced</option>
-                            <option value="C2">C2 - Proficient</option>
+                            <option value="Native">{form.native}</option>
+                            <option value="A1">A1 - {form.beginner}</option>
+                            <option value="A2">A2 - {form.elementary}</option>
+                            <option value="B1">B1 - {form.intermediate}</option>
+                            <option value="B2">B2 - {form.upperIntermediate}</option>
+                            <option value="C1">C1 - {form.advanced}</option>
+                            <option value="C2">C2 - {form.proficient}</option>
                         </select>
                     </div>
                     </fieldset>
                     {index === 0 && (
                         <button type="button" onClick={onAddLanguage}>
-                            Add Language
+                            {form.addLanguage}
                         </button>
                     )}
                     </div>
                     <button
                         type="button"
+                        className="remove-button"
                         onClick={() => onRemoveLanguage(entry.id)}
-                        aria-label={`Remove language ${language.length - index}`}
+                        aria-label={form.removeLanguage.replace("{number}", String(language.length - index))}
                     >
-                        Remove Language {language.length - index}
+                        {form.removeLanguage.replace("{number}", String(language.length - index))}
                     </button>
                 </div>
             ))}
             {language.length === 0 && (
                 <button type="button" onClick={onAddLanguage}>
-                    Add Language
+                    {form.addLanguage}
                 </button>
             )}
         </section>

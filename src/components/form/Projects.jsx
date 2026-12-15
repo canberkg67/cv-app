@@ -1,18 +1,22 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function Projects({
     projects,
     onProjectsChange,
     onAddProject,
     onRemoveProject
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="form-projects">
-            <h2>Projects</h2>
+            <h2>{form.projects}</h2>
             {projects.map((entry, index) => (
                 <div className="form-entry-group" key={entry.id}>
                     <div className="project-entry">
-                        <h3>Project {projects.length - index}</h3>
+                        <h3>{form.projectEntry.replace("{number}", String(projects.length - index))}</h3>
                         <div>
-                            <label htmlFor={`projectName-${entry.id}`}>Project Name</label>
+                            <label htmlFor={`projectName-${entry.id}`}>{form.projectName}</label>
                             <input
                                 type="text"
                                 id={`projectName-${entry.id}`}
@@ -24,7 +28,7 @@ export default function Projects({
                         </div>
 
                         <div>
-                            <label htmlFor={`projectLink-${entry.id}`}>Project Link</label>
+                            <label htmlFor={`projectLink-${entry.id}`}>{form.projectLink}</label>
                             <input
                                 type="url"
                                 id={`projectLink-${entry.id}`}
@@ -37,7 +41,7 @@ export default function Projects({
 
                         <div>
                             <label htmlFor={`projectDescription-${entry.id}`}>
-                                Description
+                                {form.description}
                             </label>
                             <textarea
                                 id={`projectDescription-${entry.id}`}
@@ -50,22 +54,23 @@ export default function Projects({
                         </div>
                         {index === 0 && (
                             <button type="button" onClick={onAddProject}>
-                                Add Project
+                                {form.addProject}
                             </button>
                         )}
                     </div>
                     <button
                         type="button"
+                        className="remove-button"
                         onClick={() => onRemoveProject(entry.id)}
-                        aria-label={`Remove project ${projects.length - index}`}
+                        aria-label={form.removeProject.replace("{number}", String(projects.length - index))}
                     >
-                        Remove Project {projects.length - index}
+                        {form.removeProject.replace("{number}", String(projects.length - index))}
                     </button>
                 </div>
             ))}
             {projects.length === 0 && (
                 <button type="button" onClick={onAddProject}>
-                    Add Project
+                    {form.addProject}
                 </button>
             )}
         </section>

@@ -1,10 +1,13 @@
 import "../styles/footer.css";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Footer() {
+    const { t } = useLanguage();
+
     return (
         <footer className="app-footer">
-            <p>&copy; 2026 CraftV. All rights reserved.</p>
-            <p>Your data is processed locally in your browser and is not uploaded to a server.</p>
+            <p>{t.footer.copyright}</p>
+            <p>{t.footer.privacy}</p>
         </footer>
     );
 }

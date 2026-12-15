@@ -1,14 +1,18 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function PersonalInfo({
     personalInfo,
     onPersonalInfoChange,
     onProfilePhotoChange
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="personal-info">
-            <h2>Personal Information</h2>
+            <h2>{form.personalInformation}</h2>
 
             <div>
-                <label htmlFor="fullName">Full Name</label>
+                <label htmlFor="fullName">{form.fullName}</label>
                 <input
                     type="text"
                     id="fullName"
@@ -19,7 +23,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="title">Title</label>
+                <label htmlFor="title">{form.title}</label>
                 <input
                     type="text"
                     id="title"
@@ -30,7 +34,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email">{form.email}</label>
                 <input
                     type="email"
                     id="email"
@@ -41,7 +45,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="phone">Phone</label>
+                <label htmlFor="phone">{form.phone}</label>
                 <input
                     type="tel"
                     id="phone"
@@ -52,7 +56,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="location">Location</label>
+                <label htmlFor="location">{form.location}</label>
                 <input
                     type="text"
                     id="location"
@@ -63,7 +67,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="linkedin">LinkedIn</label>
+                <label htmlFor="linkedin">{form.linkedIn}</label>
                 <input
                     type="url"
                     id="linkedin"
@@ -74,7 +78,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="website">Website</label>
+                <label htmlFor="website">{form.website}</label>
                 <input
                     type="url"
                     id="website"
@@ -85,7 +89,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="about">About</label>
+                <label htmlFor="about">{form.about}</label>
                 <textarea
                     id="about"
                     name="about"
@@ -96,7 +100,7 @@ export default function PersonalInfo({
             </div>
 
             <div>
-                <label htmlFor="profilePhoto">Profile Photo</label>
+                <label htmlFor="profilePhoto">{form.profilePhoto}</label>
                 <input
                     type="file"
                     id="profilePhoto"

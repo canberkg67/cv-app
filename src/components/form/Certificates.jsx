@@ -1,19 +1,23 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function Certificates({
     certificates,
     onCertificatesChange,
     onAddCertificate,
     onRemoveCertificate
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="form-certificates">
-            <h2>Certificates</h2>
+            <h2>{form.certificates}</h2>
             {certificates.map((entry, index) => (
                 <div className="form-entry-group" key={entry.id}>
                     <div className="certificate-entry">
-                    <h3>Certificate {certificates.length - index}</h3>
+                    <h3>{form.certificateEntry.replace("{number}", String(certificates.length - index))}</h3>
                     <fieldset disabled={index !== 0}>
                     <div>
-                        <label htmlFor={`certificateName-${entry.id}`}>Certificate Name</label>
+                        <label htmlFor={`certificateName-${entry.id}`}>{form.certificateName}</label>
                         <input
                             type="text"
                             id={`certificateName-${entry.id}`}
@@ -25,7 +29,7 @@ export default function Certificates({
 
                     <div>
                         <label htmlFor={`issuingOrganization-${entry.id}`}>
-                            Issuing Organization
+                            {form.issuingOrganization}
                         </label>
                         <input
                             type="text"
@@ -37,7 +41,7 @@ export default function Certificates({
                     </div>
 
                     <div>
-                        <label htmlFor={`certificateDate-${entry.id}`}>Date</label>
+                        <label htmlFor={`certificateDate-${entry.id}`}>{form.date}</label>
                         <input
                             type="month"
                             id={`certificateDate-${entry.id}`}
@@ -48,7 +52,7 @@ export default function Certificates({
                     </div>
 
                     <div>
-                        <label htmlFor={`certificateLink-${entry.id}`}>Certificate Link</label>
+                        <label htmlFor={`certificateLink-${entry.id}`}>{form.certificateLink}</label>
                         <input
                             type="url"
                             id={`certificateLink-${entry.id}`}
@@ -60,22 +64,23 @@ export default function Certificates({
                     </fieldset>
                     {index === 0 && (
                         <button type="button" onClick={onAddCertificate}>
-                            Add Certificate
+                            {form.addCertificate}
                         </button>
                     )}
                     </div>
                     <button
                         type="button"
+                        className="remove-button"
                         onClick={() => onRemoveCertificate(entry.id)}
-                        aria-label={`Remove certificate ${certificates.length - index}`}
+                        aria-label={form.removeCertificate.replace("{number}", String(certificates.length - index))}
                     >
-                        Remove Certificate {certificates.length - index}
+                        {form.removeCertificate.replace("{number}", String(certificates.length - index))}
                     </button>
                 </div>
             ))}
             {certificates.length === 0 && (
                 <button type="button" onClick={onAddCertificate}>
-                    Add Certificate
+                    {form.addCertificate}
                 </button>
             )}
         </section>

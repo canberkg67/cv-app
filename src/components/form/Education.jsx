@@ -1,19 +1,23 @@
+import { useLanguage } from "../../context/LanguageContext";
+
 export default function Education({
     education,
     onEducationChange,
     onAddEducation,
     onRemoveEducation
 }) {
+    const form = useLanguage().t.form;
+
     return (
         <section className="education">
-            <h2>Education</h2>
+            <h2>{form.education}</h2>
             {education.map((entry, index) => (
                 <div className="form-entry-group" key={entry.id}>
                     <div className="education-entry">
-                    <h3>Education {education.length - index}</h3>
+                    <h3>{form.educationEntry.replace("{number}", String(education.length - index))}</h3>
                     <fieldset disabled={index !== 0}>
                     <div>
-                        <label htmlFor={`school-${entry.id}`}>School</label>
+                        <label htmlFor={`school-${entry.id}`}>{form.school}</label>
                         <input
                             type="text"
                             id={`school-${entry.id}`}
@@ -24,7 +28,7 @@ export default function Education({
                     </div>
 
                     <div>
-                        <label htmlFor={`degree-${entry.id}`}>Degree</label>
+                        <label htmlFor={`degree-${entry.id}`}>{form.degree}</label>
                         <input
                             type="text"
                             id={`degree-${entry.id}`}
@@ -35,7 +39,7 @@ export default function Education({
                     </div>
 
                     <div>
-                        <label htmlFor={`fieldOfStudy-${entry.id}`}>Field of Study</label>
+                        <label htmlFor={`fieldOfStudy-${entry.id}`}>{form.fieldOfStudy}</label>
                         <input
                             type="text"
                             id={`fieldOfStudy-${entry.id}`}
@@ -46,7 +50,7 @@ export default function Education({
                     </div>
 
                     <div>
-                        <label htmlFor={`schoolLocation-${entry.id}`}>Location</label>
+                        <label htmlFor={`schoolLocation-${entry.id}`}>{form.location}</label>
                         <input
                             type="text"
                             id={`schoolLocation-${entry.id}`}
@@ -57,7 +61,7 @@ export default function Education({
                     </div>
 
                     <div>
-                        <label htmlFor={`schoolStartDate-${entry.id}`}>Start Date</label>
+                        <label htmlFor={`schoolStartDate-${entry.id}`}>{form.startDate}</label>
                         <input
                             type="month"
                             id={`schoolStartDate-${entry.id}`}
@@ -68,7 +72,7 @@ export default function Education({
                     </div>
 
                     <div>
-                        <label htmlFor={`schoolEndDate-${entry.id}`}>End Date</label>
+                        <label htmlFor={`schoolEndDate-${entry.id}`}>{form.endDate}</label>
                         <input
                             type="month"
                             id={`schoolEndDate-${entry.id}`}
@@ -79,7 +83,7 @@ export default function Education({
                     </div>
 
                     <div>
-                        <label htmlFor={`schoolDescription-${entry.id}`}>Description</label>
+                        <label htmlFor={`schoolDescription-${entry.id}`}>{form.description}</label>
                         <textarea
                             id={`schoolDescription-${entry.id}`}
                             name="schoolDescription"
@@ -91,22 +95,23 @@ export default function Education({
                     </fieldset>
                     {index === 0 && (
                         <button type="button" onClick={onAddEducation}>
-                            Add Education
+                            {form.addEducation}
                         </button>
                     )}
                     </div>
                     <button
                         type="button"
+                        className="remove-button"
                         onClick={() => onRemoveEducation(entry.id)}
-                        aria-label={`Remove education ${education.length - index}`}
+                        aria-label={form.removeEducation.replace("{number}", String(education.length - index))}
                     >
-                        Remove Education {education.length - index}
+                        {form.removeEducation.replace("{number}", String(education.length - index))}
                     </button>
                 </div>
             ))}
             {education.length === 0 && (
                 <button type="button" onClick={onAddEducation}>
-                    Add Education
+                    {form.addEducation}
                 </button>
             )}
         </section>

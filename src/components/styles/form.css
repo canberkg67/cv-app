@@ -156,13 +156,13 @@
     background-color: var(--accent-hover);
 }
 
-.cv-form button[aria-label^="Remove"] {
+.cv-form .remove-button {
     border-color: var(--border-color);
     background-color: transparent;
     color: var(--text-secondary);
 }
 
-.cv-form button[aria-label^="Remove"]:hover {
+.cv-form .remove-button:hover {
     border-color: #d3cec3;
     background-color: var(--surface-muted);
     color: var(--text-primary);
